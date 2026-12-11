@@ -4,31 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FairPriceJudge on GenLayer</title>
+<meta name="description" content="An Intelligent Contract on GenLayer that judges whether a quoted price is fair, in plain language. Built for small sellers and buyers in Indonesia.">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b0f14;color:#e8eef4}
-main{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font-size:40px;line-height:1.1}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0b0f14;color:#e8eef4;line-height:1.6}
+main{max-width:780px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:42px;line-height:1.1;margin:0 0 12px}
+h2{font-size:20px;margin:0 0 10px}
+p{margin:8px 0}
+.tagline{font-size:18px;color:#b9c7d4}
 .card{background:#131a22;border:1px solid #26313d;border-radius:16px;padding:20px;margin:20px 0}
-code{word-break:break-all;color:#9fd8ff}
-.verdict{font-size:20px;color:#7ee2a8}
+.card.primary{border-color:#2f6f4f}
+.badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7ee2a8;border:1px solid #2f6f4f;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+code{word-break:break-all;color:#9fd8ff;font-size:14px}
+.verdict{font-size:20px;color:#7ee2a8;font-weight:600}
 a{color:#9fd8ff}
+img.hero{width:100%;border-radius:16px;border:1px solid #26313d;margin:24px 0 4px}
+footer{color:#8fa3b5;font-size:14px;margin-top:32px}
 </style>
 </head>
 <body>
 <main>
 <h1>FairPriceJudge</h1>
-<p>An Intelligent Contract on GenLayer that judges whether a quoted price is fair, overpriced, or underpriced, in plain language. Built for small sellers and buyers in Indonesia.</p>
+<p class="tagline">Plain-language price verdicts, judged by GenLayer validators and stored on-chain.</p>
+<p>An Intelligent Contract that decides whether a quoted price is fair, overpriced, or underpriced, using everyday language instead of structured oracle data. Built for small sellers and buyers in Indonesia.</p>
+<img class="hero" src="assets/road-to-mainnet.webp" alt="AI validators reaching consensus on the road to GenLayer mainnet">
 <div class="card">
-<h2>First onchain judgment</h2>
-<p>Item: 1 kg beras medium di Cianjur, quoted Rp15000, reference Rp13000 to Rp16000 per kg in West Java.</p>
-<p class="verdict">FAIR, because the quoted price falls within the market reference range.</p>
+<h2>First verified judgment on Bradbury</h2>
+<p>Item: 1 kg beras medium di Cianjur, quoted Rp15000, market reference Rp13000 to Rp16000 per kg.</p>
+<p class="verdict">FAIR, because Rp15000 per kg falls within the market reference range.</p>
+<p><a href="https://scan.testnet-chain.genlayer.com/tx/0x690ac29c93655c83d59546973116ebf4a84524638113722b3c45e32fc283e780">View the judgment transaction</a></p>
+</div>
+<div class="card primary">
+<span class="badge">Primary deployment</span>
+<h2>Bradbury / Clarke, chain 4221</h2>
+<p><code>0xC10C514cAF75d29f972E9ddE8Bedd13c3D81425D</code></p>
+<p><a href="https://scan.testnet-chain.genlayer.com/tx/0x9dd9cc8bc2ba0e20467c4b80c86ae7bdf14089e4ff1fac7b9736e25676335b79">Deploy transaction</a></p>
 </div>
 <div class="card">
-<h2>Deployments</h2>
+<h2>Development deployments</h2>
 <p>Studionet 61999<br><code>0xb7B7f146aAE6e158F375Ee36623ac2A12CA0eC72</code></p>
 <p>Studio Next 61997<br><code>0x5d458569950EF7f3ffeC45f23F3F189654356c02</code></p>
 </div>
-<p><a href="https://github.com/misteribnb/genlayer-fair-price-judge">Source on GitHub</a></p>
+<p><a href="https://github.com/misteribnb/genlayer-fair-price-judge">Source code on GitHub</a></p>
+<footer>Testnet project for GenLayer Season 2. No real funds involved. Verdicts are informational, not financial advice.</footer>
 </main>
 </body>
 </html>
