@@ -1,10 +1,10 @@
-# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+# { "Depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0" }
 
-from genlayer import *
-import typing
+import genlayer as gl
+from genlayer.types import Address, u256
 
 
-class FairPriceJudge(gl.Contract):
+class FairPriceJudge(gl.contract.Contract):
     """Judge whether a quoted price looks fair against a plain-language market reference.
 
     Useful for small sellers and buyers who describe prices in everyday language
@@ -21,10 +21,10 @@ class FairPriceJudge(gl.Contract):
         self.owner = gl.message.sender_address
         self.last_item = ""
         self.last_verdict = ""
-        self.judgments = u256(0)
+        self.judgments = 0
 
     @gl.public.write
-    def judge_price(self, item: str, quoted_price: str, market_reference: str) -> typing.Any:
+    def judge_price(self, item: str, quoted_price: str, market_reference: str) -> str:
         def get_input() -> str:
             return (
                 f"Item: {item}\n"
@@ -48,7 +48,7 @@ class FairPriceJudge(gl.Contract):
         )
         self.last_item = item
         self.last_verdict = verdict
-        self.judgments += u256(1)
+        self.judgments += 1
         return verdict
 
     @gl.public.view
